@@ -50,9 +50,9 @@ class Solution
 public:
     vector<bool> friendRequests(int n, vector<vector<int>> &restrictions, vector<vector<int>> &requests)
     {
-        DisjointSet dsu(n);
-        vector<bool> ans;
         const int m = requests.size(), k = restrictions.size();
+        DisjointSet dsu(n);
+        vector<bool> ans(m);
         for (int i = 0; i < m; i++)
         {
             const int x = dsu.find(requests[i][0]), y = dsu.find(requests[i][1]);
@@ -70,17 +70,17 @@ public:
                 }
                 if (z)
                 {
-                    ans.push_back(true);
+                    ans[i] = true;
                     dsu.unionBySize(x, y);
                 }
                 else
                 {
-                    ans.push_back(false);
+                    ans[i] = false;
                 }
             }
             else
             {
-                ans.push_back(true);
+                ans[i] = true;
             }
         }
         return ans;
