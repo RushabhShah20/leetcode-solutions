@@ -6,7 +6,7 @@ public:
     int firstMatchingIndex(string s)
     {
         const int n = s.size();
-        for (int i = 0; i <= n / 2; i++)
+        for (int i = 0; i <= (n >> 1); i++)
         {
             if (s[i] == s[n - i - 1])
             {
