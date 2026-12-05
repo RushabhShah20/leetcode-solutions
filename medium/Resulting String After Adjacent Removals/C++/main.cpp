@@ -5,33 +5,21 @@ class Solution
 public:
     string resultingString(string s)
     {
-        int n = s.size();
-        stack<int> st;
+        const int n = s.size();
+        string ans;
         for (int i = 0; i < n; i++)
         {
-            if (st.empty())
+            if (!ans.empty())
             {
-                st.push(s[i] - 'a');
-            }
-            else
-            {
-                if ((abs((s[i] - 'a') - st.top()) == 1) || (abs((s[i] - 'a') - st.top()) == 25))
+                const int x = abs(ans.back() - s[i]);
+                if (x == 1 || x == 25)
                 {
-                    st.pop();
-                }
-                else
-                {
-                    st.push(s[i] - 'a');
+                    ans.pop_back();
+                    continue;
                 }
             }
+            ans.push_back(s[i]);
         }
-        string ans;
-        while (!st.empty())
-        {
-            ans.append(1, (st.top() + 'a'));
-            st.pop();
-        }
-        reverse(ans.begin(), ans.end());
         return ans;
     }
 };
