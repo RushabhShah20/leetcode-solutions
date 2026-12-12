@@ -5,11 +5,18 @@
  * @return {number}
  */
 var maxProduct = function (nums) {
-    let n = nums.length;
-    let ans = 1;
-    nums.sort((a, b) => a - b);
-    let a = nums[0], b = nums[1], c = nums[n - 2], d = nums[n - 1], x = 100000;
-    let arr = [a * b * x, a * b * -x, a * c * x, a * c * -x, a * d * x, a * d * -x, b * c * x, b * c * -x, b * d * x, b * d * -x, c * d * x, c * d * -x];
-    ans = Math.max(...arr);
+    const n = nums.length;
+    let y = 0, z = 0;
+    for (let i = 0; i < n; i++) {
+        const x = Math.abs(nums[i]);
+        if (x > z) {
+            y = z;
+            z = x;
+        }
+        else if (x > y) {
+            y = x;
+        }
+    }
+    const ans = y * z * 100000;
     return ans;
 };

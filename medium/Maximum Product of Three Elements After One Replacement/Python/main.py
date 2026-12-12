@@ -3,26 +3,14 @@
 class Solution:
     def maxProduct(self, nums: List[int]) -> int:
         n: int = len(nums)
-        ans: int = 1
-        nums.sort()
-        a: int = nums[0]
-        b: int = nums[1]
-        c: int = nums[n - 2]
-        d: int = nums[n - 1]
-        x: int = 100000
-        arr: List[int] = [
-            a * b * x,
-            a * b * -x,
-            a * c * x,
-            a * c * -x,
-            a * d * x,
-            a * d * -x,
-            b * c * x,
-            b * c * -x,
-            b * d * x,
-            b * d * -x,
-            c * d * x,
-            c * d * -x,
-        ]
-        ans = max(arr)
+        y: int = 0
+        z: int = 0
+        for i in range(0, n):
+            x: int = abs(nums[i])
+            if x > z:
+                y = z
+                z = x
+            elif x > y:
+                y = x
+        ans: int = y * z * 100000
         return ans

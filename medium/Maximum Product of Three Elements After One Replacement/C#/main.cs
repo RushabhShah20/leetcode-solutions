@@ -5,11 +5,21 @@ public class Solution
     public long MaxProduct(int[] nums)
     {
         int n = nums.Length;
-        long ans = 1;
-        Array.Sort(nums);
-        long a = nums[0], b = nums[1], c = nums[n - 2], d = nums[n - 1], x = 100000;
-        long[] arr = { a * b * x, a * b * -x, a * c * x, a * c * -x, a * d * x, a * d * -x, b * c * x, b * c * -x, b * d * x, b * d * -x, c * d * x, c * d * -x };
-        ans = arr.Max();
+        long y = 0, z = 0;
+        for (int i = 0; i < n; i++)
+        {
+            long x = Math.Abs(nums[i]);
+            if (x > z)
+            {
+                y = z;
+                z = x;
+            }
+            else if (x > y)
+            {
+                y = x;
+            }
+        }
+        long ans = y * z * 100000;
         return ans;
     }
 }

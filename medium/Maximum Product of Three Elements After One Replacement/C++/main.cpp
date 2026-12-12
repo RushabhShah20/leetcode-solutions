@@ -5,21 +5,22 @@ class Solution
 public:
     long long maxProduct(vector<int> &nums)
     {
-        int n = nums.size();
-        long long ans = 1;
-        sort(nums.begin(), nums.end());
-        long long a = nums[0], b = nums[1], c = nums[n - 2], d = nums[n - 1], x = 100000;
-        ans = max({a * b * x,
-                   a * b * -x,
-                   a * c * x,
-                   a * c * -x,
-                   a * d * x,
-                   a * d * -x,
-                   b * c * x,
-                   b * c * -x,
-                   b * d * x,
-                   b * d * -x,
-                   c * d * x, c * d * -x});
+        const int n = nums.size();
+        long long y = 0, z = 0;
+        for (int i = 0; i < n; i++)
+        {
+            const long long x = abs(nums[i]);
+            if (x > z)
+            {
+                y = z;
+                z = x;
+            }
+            else if (x > y)
+            {
+                y = x;
+            }
+        }
+        const long long ans = y * z * 100000;
         return ans;
     }
 };

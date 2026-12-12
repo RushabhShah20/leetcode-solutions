@@ -2,25 +2,18 @@
 // Link to the problem: https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/
 class Solution {
   int maxProduct(List<int> nums) {
-    int n = nums.length;
-    int ans = 1;
-    nums.sort();
-    int a = nums[0], b = nums[1], c = nums[n - 2], d = nums[n - 1], x = 100000;
-    List<int> arr = [
-      a * b * x,
-      a * b * -x,
-      a * c * x,
-      a * c * -x,
-      a * d * x,
-      a * d * -x,
-      b * c * x,
-      b * c * -x,
-      b * d * x,
-      b * d * -x,
-      c * d * x,
-      c * d * -x,
-    ];
-    ans = arr.reduce(max);
+    final int n = nums.length;
+    int y = 0, z = 0;
+    for (int i = 0; i < n; i++) {
+      final int x = (nums[i]).abs();
+      if (x > z) {
+        y = z;
+        z = x;
+      } else if (x > y) {
+        y = x;
+      }
+    }
+    final int ans = y * z * 100000;
     return ans;
   }
 }
