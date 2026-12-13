@@ -5,11 +5,11 @@ class Solution
 public:
     string replaceDigits(string s)
     {
-        string ans = s;
-        for (int i = 1; i < s.size(); i += 2)
+        const int n = s.size();
+        for (int i = 1; i < n; i += 2)
         {
-            ans[i] = ans[i] - 48 + ans[i - 1];
+            s[i] = s[i] - '0' + s[i - 1];
         }
-        return ans;
+        return s;
     }
 };
