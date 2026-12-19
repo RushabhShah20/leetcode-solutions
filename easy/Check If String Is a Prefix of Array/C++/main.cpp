@@ -5,16 +5,25 @@ class Solution
 public:
     bool isPrefixString(string s, vector<string> &words)
     {
-        string ans = "";
-        for (int i = 0; i < words.size(); i++)
+        const int n = s.size(), m = words.size();
+        int i = 0;
+        for (int j = 0; j < m; j++)
         {
-            ans += words[i];
-            if (ans.find(s) == 0)
+            const int x = words[j].size();
+            for (int k = 0; k < x; k++)
             {
-                if (ans.size() == s.size())
+                if (i < n && words[j][k] == s[i])
                 {
-                    return true;
+                    i++;
                 }
+                else
+                {
+                    return false;
+                }
+            }
+            if (i == n)
+            {
+                return true;
             }
         }
         return false;
