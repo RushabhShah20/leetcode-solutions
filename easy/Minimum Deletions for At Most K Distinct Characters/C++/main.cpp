@@ -5,38 +5,18 @@ class Solution
 public:
     int minDeletion(string s, int k)
     {
-        map<char, int> m;
-        for (int i = 0; i < s.size(); i++)
+        const int n = s.size();
+        vector<int> a(26);
+        for (int i = 0; i < n; i++)
         {
-            m[s[i]]++;
+            a[s[i] - 'a']++;
         }
-        if (m.size() <= k)
+        sort(a.begin(), a.end());
+        int ans = 0;
+        for (int i = 0; i < 26 - k; i++)
         {
-            return 0;
+            ans += a[i];
         }
-        else
-        {
-            int n = m.size();
-            int t = n - k;
-            int ans = 0;
-            while (t--)
-            {
-                int minFreq = INT_MAX;
-                for (auto i : m)
-                {
-                    minFreq = min(minFreq, i.second);
-                }
-                ans += minFreq;
-                for (auto i : m)
-                {
-                    if (i.second == minFreq)
-                    {
-                        m.erase(i.first);
-                        break;
-                    }
-                }
-            }
-            return ans;
-        }
+        return ans;
     }
 };
