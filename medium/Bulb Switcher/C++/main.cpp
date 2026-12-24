@@ -5,6 +5,7 @@ class Solution
 public:
     int bulbSwitch(int n)
     {
-        return sqrt(n);
+        const int ans = sqrt(n);
+        return ans;
     }
 };
