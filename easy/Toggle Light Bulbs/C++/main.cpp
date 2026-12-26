@@ -5,17 +5,18 @@ class Solution
 public:
     vector<int> toggleLightBulbs(vector<int> &bulbs)
     {
-        map<int, int> m;
-        for (const int bulb : bulbs)
+        const int n = bulbs.size();
+        vector<bool> a(101, false);
+        for (int i = 0; i < n; i++)
         {
-            m[bulb]++;
+            a[bulbs[i]] = !a[bulbs[i]];
         }
         vector<int> ans;
-        for (const pair<int, int> i : m)
+        for (int i = 1; i <= 100; i++)
         {
-            if (i.second % 2 != 0)
+            if (a[i])
             {
-                ans.push_back(i.first);
+                ans.push_back(i);
             }
         }
         return ans;
