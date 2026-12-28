@@ -11,13 +11,14 @@ public:
         {
             if (lights[i] > 0)
             {
-                const int l = max(0, i - lights[i]), r = min(n - 1, i + lights[i]);
+                const int l = max(0, i - lights[i]), r = min(n, i + 1 + lights[i]);
                 a[l]++;
-                a[r + 1]--;
+                a[r]--;
             }
         }
+        a[n]++;
         int ans = 0, x = 0, y = 0;
-        for (int i = 0; i < n; i++)
+        for (int i = 0; i <= n; i++)
         {
             x += a[i];
             if (x > 0)
@@ -32,10 +33,6 @@ public:
             {
                 y++;
             }
-        }
-        if (y > 0)
-        {
-            ans += (y + 2) / 3;
         }
         return ans;
     }
