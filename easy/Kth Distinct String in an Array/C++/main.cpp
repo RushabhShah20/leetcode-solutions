@@ -5,26 +5,23 @@ class Solution
 public:
     string kthDistinct(vector<string> &arr, int k)
     {
-        unordered_map<string, int> x;
-        for (int i = 0; i < arr.size(); i++)
+        const int n = arr.size();
+        unordered_map<string, int> m;
+        for (int i = 0; i < n; i++)
         {
-            x[arr[i]]++;
+            m[arr[i]]++;
         }
-        vector<string> ans;
-        for (int i = 0; i < arr.size(); i++)
+        for (int i = 0; i < n; i++)
         {
-            if (x[arr[i]] == 1)
+            if (m[arr[i]] == 1)
             {
-                ans.push_back(arr[i]);
+                k--;
+            }
+            if (k == 0)
+            {
+                return arr[i];
             }
         }
-        if (ans.size() < k)
-        {
-            return "";
-        }
-        else
-        {
-            return ans[k - 1];
-        }
+        return "";
     }
 };
