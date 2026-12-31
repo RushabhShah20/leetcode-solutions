@@ -5,8 +5,7 @@
  * @return {number}
  */
 var findCenter = function (edges) {
-    let a = edges[0][1];
-    let b = edges[0][0];
+    const a = edges[0][1], b = edges[0][0];
     if (edges[1][1] === a || edges[1][0] === a) {
         return a;
     }
