@@ -12,7 +12,7 @@ var solution = function (isBadVersion: any) {
     return function (n: number): number {
         let l: number = 1, r: number = n;
         while (l < r) {
-            let m: number = l + Math.floor((r - l) / 2);
+            const m: number = l + Math.floor((r - l) / 2);
             if (isBadVersion(m)) {
                 r = m;
             }

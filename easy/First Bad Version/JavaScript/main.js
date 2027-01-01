@@ -22,7 +22,7 @@ var solution = function (isBadVersion) {
     return function (n) {
         let l = 1, r = n;
         while (l < r) {
-            let m = l + Math.floor((r - l) / 2);
+            const m = l + Math.floor((r - l) / 2);
             if (isBadVersion(m)) {
                 r = m;
             }
